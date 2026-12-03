@@ -26,17 +26,18 @@ jobs:
           cd qyrus-cli
           npm install
 
-      - name: Execute Web Tests
+            - name: Execute Web Tests
         working-directory: ./qyrus-cli
         env:
           QYRUS_API_KEY: ${{ secrets.QYRUS_MOB_KEY }}
-        run: |
-          node ./index.cjs web \
+          run: |
+           node ./index.cjs web \
             --apiKey "$QYRUS_API_KEY" \
             --teamName "Qyrus Demos" \
-            --projectName "Demo Web Project" \
-            --suiteName "Smoke Test Suite" \
-            --browserName "Chrome" \
-            --browserVersion "latest" \
-            --enableDebug "no" \
-            --envName ""
+            --projectName "Tuba_MCP_Project" \
+            --suiteName "Sample_Web_Module" \
+            --browser "Chrome" \
+            --browserOS "windows" \
+            --parameterFileSource "NONE" \
+            --onErrorContinue "true" \
+            --env ""
