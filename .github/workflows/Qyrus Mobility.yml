@@ -31,8 +31,8 @@ jobs:
           node ./index.cjs mobility \
             --apiKey "$QYRUS_API_KEY" \
             --teamName "Qyrus Demos" \
-            --projectName "Fairdeal BuyerApp" \
-            --suiteName "End to End" \
+            --projectName "FD" \
+            --suiteName "OO" \
             --appName "app.apk" \
             --devicePoolName "FD" \
             --firstAvailableDevice "yes" \
