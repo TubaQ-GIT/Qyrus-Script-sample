@@ -1,0 +1,42 @@
+name: Qyrus Web Test Execution
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch: # Allows manual trigger from the Actions tab
+
+jobs:
+  run-web-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Clone Qyrus CLI
+        run: |
+          git clone https://github.com/QQyrus/node-cli qyrus-cli
+          cd qyrus-cli
+          npm install
+
+      - name: Execute Web Tests
+        working-directory: ./qyrus-cli
+        env:
+          QYRUS_API_KEY: ${{ secrets.QYRUS_API_KEY }}
+        run: |
+          node ./index.cjs web \
+            --apiKey "$QYRUS_API_KEY" \
+            --teamName "Qyrus Demos" \
+            --projectName "Tuba_MCP_Project" \
+            --suiteName "Sample_Web_Module" \
+            --browserName "Chrome" \
+            --browserVersion "latest" \
+            --enableDebug "no" \
+            --envName ""
