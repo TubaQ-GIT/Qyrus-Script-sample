@@ -1,4 +1,4 @@
-name: Qyrus Enterprise API Test Execution
+name: Qyrus Enterprise Mobility Test Execution
 
 on:
   push:
@@ -23,20 +23,20 @@ jobs:
           cd qyrus-cli
           npm install
 
-      - name: Execute Enterprise API Tests
-        env:
-          QYRUS_API_KEY: ${{ secrets.QYRUS_API_KEY }}
-         run: |
-        cd qyrus-cli
-        node ./index.cjs mobility \
-          --apiKey "$QYRUS_API_KEY" \
-          --teamName "Qyrus Demos" \
-          --projectName "Fairdeal BuyerApp" \
-          --suiteName "End to End" \
-          --appName "app.apk " \
-          --devicePoolName "FD" \
-          --firstAvailableDevice "yes" \
-          --appPackage "fairdeal.market.fairsight.staging" \
-          --appActivity "fairdeal.market.fairsight.MainActivity" \
-          --enableDebug "no" \
-          --envName ""
+              - name: Execute Mobility Tests
+          env:
+            QYRUS_API_KEY: ${{ secrets.QYRUS_MOB_KEY }}
+          run: |
+            cd qyrus-cli
+            node ./index.cjs mobility \
+              --apiKey "$QYRUS_API_KEY" \
+              --teamName "Qyrus Demos" \
+              --projectName "Fairdeal BuyerApp" \
+              --suiteName "End to End" \
+              --appName "app.apk" \
+              --devicePoolName "FD" \
+              --firstAvailableDevice "yes" \
+              --appPackage "fairdeal.market.fairsight.staging" \
+              --appActivity "fairdeal.market.fairsight.MainActivity" \
+              --enableDebug "no" \
+              --envName ""
