@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  run-enterprise-api-tests:
+  run-mobility-tests:
     runs-on: ubuntu-latest
 
     steps:
@@ -24,19 +24,24 @@ jobs:
           npm install
 
       - name: Execute Mobility Tests
+        working-directory: ./qyrus-cli
         env:
-            QYRUS_API_KEY: ${{ secrets.QYRUS_MOB_KEY }}
-          run: |
-            cd qyrus-cli
-            node ./index.cjs mobility \
-              --apiKey "QYRUS_MOB_KEY" \
-              --teamName "Qyrus Demos" \
-              --projectName "Fairdeal BuyerApp" \
-              --suiteName "End to End" \
-              --appName "app.apk" \
-              --devicePoolName "FD" \
-              --firstAvailableDevice "yes" \
-              --appPackage "fairdeal.market.fairsight.staging" \
-              --appActivity "fairdeal.market.fairsight.MainActivity" \
-              --enableDebug "no" \
-              --envName ""
+          QYRUS_API_KEY: ${{ secrets.QYRUS_MOB_KEY }}
+        run: |
+          node ./index.cjs mobility \
+            --apiKey "$QYRUS_API_KEY" \
+            --teamName "Qyrus Demos" \
+            --projectName "Fairdeal BuyerApp" \
+            --suiteName "End to End" \
+            --appName "app.apk" \
+            --devicePoolName "FD" \
+            --firstAvailableDevice "yes" \
+            --appPackage "fairdeal.market.fairsight.staging" \
+            --appActivity "fairdeal.market.fairsight.MainActivity" \
+            --enableDebug "no" \
+            --envName ""
+
+
+
+
+[^actionable-follow-ups^]
