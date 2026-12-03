@@ -35,7 +35,7 @@ jobs:
             --apiKey "$QYRUS_API_KEY" \
             --teamName "Qyrus Demos" \
             --projectName "Tuba_MCP_Project" \
-            --suiteName "Sample_Web_Module" \
+            --suiteName "SM" \
             --browser "Chrome" \
             --browserOS "windows" \
             --parameterFileSource "NONE" \
