@@ -23,8 +23,8 @@ jobs:
           cd qyrus-cli
           npm install
 
-              - name: Execute Mobility Tests
-          env:
+      - name: Execute Mobility Tests
+        env:
             QYRUS_API_KEY: ${{ secrets.QYRUS_MOB_KEY }}
           run: |
             cd qyrus-cli
